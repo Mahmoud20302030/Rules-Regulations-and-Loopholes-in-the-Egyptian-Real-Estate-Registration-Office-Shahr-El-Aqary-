@@ -1,0 +1,656 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    
+    <!-- ضبط العرض ليحاكي وضع سطح المكتب مع التوافق التام للسبورة الذكية والهاتف -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    
+    <!-- Meta Tags للمشاركة الاحترافية على GitHub والسوشيال ميديا -->
+    <title>المنصة السيادية للأحكام والضوابط | الشهر العقاري المصري</title>
+    <meta name="description" content="الموسوعة الرسمية الشاملة للقضايا، الثغرات، والأحكام في الشهر العقاري المصري. منصة تفاعلية ذكية.">
+    <meta property="og:title" content="المنصة السيادية للأحكام والضوابط | الشهر العقاري المصري">
+    <meta property="og:description" content="منصة متكاملة تضم مئات القضايا والثغرات والأحكام تحت إشراف مدير عام الشهر العقاري.">
+    <meta property="og:image" content="https://images.unsplash.com/photo-1589829085413-56de8ae18c73?q=80&w=1200&auto=format&fit=crop">
+    <meta property="og:type" content="website">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <!-- الخطوط العملاقة والعريضة -->
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Cairo:wght@700;800;900&family=Tajawal:wght@700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* =========================================================
+           GLOBAL VARIABLES (Vivid Cyan & Blue Theme - High Contrast)
+           ========================================================= */
+        :root {
+            --primary-color: #00d2ff; /* سماوي زاهي ساطع */
+            --primary-glow: rgba(0, 210, 255, 0.8);
+            --secondary-color: #0055ff; /* أزرق ملكي قوي */
+            --gold-accent: #ffd700; /* ذهبي ساطع جداً للقراءة */
+            --bg-color: #010408;
+            --card-bg: rgba(6, 15, 30, 0.95);
+            --text-main: #ffffff;
+            --text-muted: #b0c4de;
+            --accent-red: #ff4d4d;
+            --accent-green: #00ff88;
+            /* تكبير الأساس للسبورة الذكية */
+            font-size: 18px; 
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            font-weight: 800; /* خط عريض جداً كافتراضي */
+            background: var(--bg-color);
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(0, 85, 255, 0.15), transparent 30%),
+                radial-gradient(circle at 90% 80%, rgba(0, 210, 255, 0.15), transparent 30%);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+        }
+
+        ::-webkit-scrollbar { width: 12px; }
+        ::-webkit-scrollbar-track { background: #000; }
+        ::-webkit-scrollbar-thumb { background: linear-gradient(var(--primary-color), var(--secondary-color)); border-radius: 6px; }
+
+        /* =========================================================
+           HEADER & HERO (MASSIVE FOR SMART BOARDS)
+           ========================================================= */
+        .top-bar {
+            background: rgba(0, 0, 0, 0.9);
+            border-bottom: 2px solid var(--primary-color);
+            padding: 15px 40px;
+            display: flex; justify-content: space-between; align-items: center;
+            font-size: 1.2rem; backdrop-filter: blur(10px);
+            position: fixed; top: 0; width: 100%; z-index: 100;
+        }
+        .stat-item { color: var(--gold-accent); font-weight: 900; }
+        .stat-item span { color: var(--text-main); }
+        .btn-fullscreen {
+            background: var(--primary-color); color: #000; border: none;
+            padding: 8px 20px; font-weight: 900; font-size: 1.1rem;
+            border-radius: 5px; cursor: pointer; transition: 0.3s;
+        }
+        .btn-fullscreen:hover { box-shadow: 0 0 20px var(--primary-glow); transform: scale(1.05); }
+
+        header {
+            padding: 10rem 2rem 6rem; text-align: center;
+            background: linear-gradient(180deg, rgba(2,6,15,1) 0%, rgba(6,15,30,0.9) 100%);
+            border-bottom: 3px solid var(--primary-color);
+            position: relative; overflow: hidden; box-shadow: 0 15px 50px rgba(0,0,0,0.9);
+        }
+        .hero-icon {
+            font-size: 6rem;
+            background: -webkit-linear-gradient(45deg, var(--gold-accent), var(--primary-color));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            margin-bottom: 1.5rem; filter: drop-shadow(0 0 30px var(--primary-glow));
+        }
+        h1 {
+            font-family: 'Tajawal', sans-serif; font-size: 4.5rem; font-weight: 900;
+            color: #fff; text-shadow: 0 4px 15px rgba(0, 210, 255, 0.8); margin-bottom: 1rem;
+        }
+        .subtitle { font-size: 2rem; color: var(--text-muted); margin-bottom: 3rem; font-weight: 800; }
+        
+        .supervision-badge {
+            display: inline-block; background: rgba(0, 210, 255, 0.1);
+            border: 2px solid var(--primary-color); border-left: 8px solid var(--primary-color);
+            padding: 15px 45px; border-radius: 8px; font-family: 'Tajawal', sans-serif;
+            font-weight: 900; font-size: 1.8rem; color: #fff; box-shadow: 0 0 35px rgba(0, 210, 255, 0.3);
+        }
+        .supervision-badge span { color: var(--primary-color); font-size: 2.2rem; }
+
+        /* =========================================================
+           CONTROLS & MODAL
+           ========================================================= */
+        .controls {
+            max-width: 1400px; margin: -40px auto 50px; padding: 0 20px;
+            display: flex; gap: 25px; position: relative; z-index: 20; flex-wrap: wrap;
+        }
+        .control-element {
+            background: rgba(6, 15, 30, 0.98); border: 2px solid var(--primary-color);
+            border-radius: 10px; padding: 22px 30px; color: #fff;
+            font-family: 'Cairo', sans-serif; font-size: 1.5rem; font-weight: 800; outline: none;
+            backdrop-filter: blur(20px); transition: 0.3s; box-shadow: 0 15px 40px rgba(0,0,0,0.6);
+        }
+        .search-wrapper { flex: 3; min-width: 350px; display: flex; position: relative; }
+        .search-wrapper input { width: 100%; border: none; background: transparent; color: #fff; font-size: 1.5rem; font-weight: 800; font-family: 'Cairo'; outline: none; }
+        .search-wrapper input::placeholder { color: rgba(255,255,255,0.5); }
+        .btn-voice-search { background: transparent; border: none; color: var(--primary-color); font-size: 1.8rem; cursor: pointer; padding: 0 10px; }
+        .btn-voice-search:hover { color: var(--gold-accent); }
+        
+        .filter-box { flex: 1; min-width: 200px; cursor: pointer; }
+        .btn-add {
+            flex: 1; min-width: 250px; background: linear-gradient(45deg, var(--secondary-color), var(--primary-color));
+            color: #fff; cursor: pointer; border: none; text-align: center;
+        }
+        .control-element:focus-within, .control-element:hover {
+            border-color: var(--gold-accent); box-shadow: 0 0 30px var(--primary-glow); transform: translateY(-3px);
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none; position: fixed; z-index: 200; left: 0; top: 0;
+            width: 100%; height: 100%; background-color: rgba(0,0,0,0.9);
+            backdrop-filter: blur(10px); justify-content: center; align-items: center;
+        }
+        .modal-content {
+            background: var(--card-bg); border: 2px solid var(--primary-color);
+            border-radius: 15px; padding: 40px; width: 95%; max-width: 800px;
+            box-shadow: 0 0 50px var(--primary-glow); position: relative; max-height: 90vh; overflow-y: auto;
+        }
+        .close-modal {
+            position: absolute; top: 20px; left: 30px; color: var(--text-muted);
+            font-size: 40px; font-weight: 900; cursor: pointer;
+        }
+        .close-modal:hover { color: var(--accent-red); }
+        .form-group { margin-bottom: 25px; }
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%; padding: 18px; background: rgba(0,0,0,0.6); border: 2px solid rgba(255,255,255,0.3);
+            border-radius: 8px; color: #fff; font-family: 'Cairo'; font-size: 1.4rem; font-weight: 800; outline: none;
+        }
+        .form-group textarea { resize: vertical; min-height: 120px; }
+        .form-group input:focus, .form-group textarea:focus { border-color: var(--primary-color); box-shadow: 0 0 15px var(--primary-glow); }
+        .btn-save {
+            width: 100%; padding: 20px; background: var(--primary-color); color: #000;
+            font-size: 1.8rem; font-weight: 900; border: none; border-radius: 8px; cursor: pointer;
+            transition: 0.3s;
+        }
+        .btn-save:hover { background: var(--gold-accent); box-shadow: 0 0 30px var(--primary-glow); }
+
+        /* =========================================================
+           CARDS GRID (MASSIVE CARDS)
+           ========================================================= */
+        .grid-container {
+            max-width: 1800px; margin: 0 auto 80px; padding: 0 30px;
+            /* إجبار العرض المكتبي: تصغير البطاقات قليلاً في الموبايل للحفاظ على شكل الجريد */
+            display: grid; grid-template-columns: repeat(auto-fill, minmax(450px, 1fr));
+            gap: 40px; flex: 1;
+        }
+        @media (max-width: 768px) {
+            .grid-container { grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); }
+            h1 { font-size: 3rem; } .subtitle { font-size: 1.5rem; }
+        }
+        
+        .card {
+            background: var(--card-bg); border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: 15px; padding: 40px; position: relative; backdrop-filter: blur(15px);
+            transition: all 0.4s; display: flex; flex-direction: column; box-shadow: inset 0 0 30px rgba(0,0,0,0.8);
+        }
+        .card:hover { transform: translateY(-12px); border-color: var(--primary-color); box-shadow: 0 15px 40px rgba(0,210,255,0.3); }
+        
+        .card-header {
+            display: flex; justify-content: space-between; align-items: flex-start;
+            margin-bottom: 25px; border-bottom: 2px solid rgba(255,255,255,0.1); padding-bottom: 20px;
+        }
+        .card-number {
+            background: linear-gradient(135deg, var(--secondary-color), var(--primary-color));
+            color: #fff; width: 60px; height: 60px; display: flex; justify-content: center; align-items: center;
+            border-radius: 12px; font-weight: 900; font-size: 2rem; box-shadow: 0 0 20px var(--primary-glow);
+        }
+        .card-category {
+            font-size: 1.2rem; color: #000; background: var(--gold-accent);
+            font-weight: 900; padding: 8px 18px; border-radius: 6px; box-shadow: 0 0 15px rgba(255, 215, 0, 0.4);
+        }
+        .card-title { font-size: 2.2rem; color: #fff; margin-bottom: 25px; font-weight: 900; line-height: 1.6; font-family: 'Tajawal'; }
+        
+        .card-section { margin-top: 20px; background: rgba(0,0,0,0.5); padding: 25px; border-radius: 10px; border-right: 5px solid transparent; }
+        .card-section.problem { border-right-color: var(--accent-red); }
+        .card-section.judgment { border-right-color: var(--accent-green); }
+        .card-section.loophole { border-right-color: var(--primary-color); }
+        
+        .card-section h4 { font-size: 1.5rem; font-weight: 900; margin-bottom: 15px; display: flex; align-items: center; gap: 15px; }
+        .card-section p { font-size: 1.6rem; color: #fff; font-weight: 700; line-height: 1.8; font-family: 'Amiri', serif; }
+        
+        .card-actions { display: flex; flex-wrap: wrap; gap: 15px; margin-top: 30px; }
+        .btn-action {
+            flex: 1; min-width: 120px; padding: 15px; background: transparent; border-radius: 8px; cursor: pointer;
+            font-family: 'Cairo'; font-size: 1.3rem; font-weight: 900; transition: 0.3s; text-align: center;
+            display: flex; justify-content: center; align-items: center; gap: 10px;
+        }
+        .btn-voice { border: 2px solid var(--accent-green); color: var(--accent-green); }
+        .btn-voice:hover { background: var(--accent-green); color: #000; box-shadow: 0 0 20px rgba(0,255,136,0.5); }
+        .btn-print { border: 2px solid var(--primary-color); color: var(--primary-color); }
+        .btn-print:hover { background: var(--primary-color); color: #000; box-shadow: 0 0 20px var(--primary-glow); }
+        .btn-edit { border: 2px solid var(--gold-accent); color: var(--gold-accent); }
+        .btn-edit:hover { background: var(--gold-accent); color: #000; box-shadow: 0 0 20px rgba(255,215,0,0.5); }
+
+        /* =========================================================
+           FOOTER PROFESSIONALLY CENTERED - SOVEREIGN EAGLE
+           (EXACTLY AS PROVIDED - COLORS CONTROLLED BY CSS VARS)
+           ========================================================= */
+        .content-placeholder { flex: 1; }
+
+        .footer-wrapper {
+            padding: 80px 20px; 
+            background: rgba(2, 5, 10, 0.98); 
+            border-top: 3px solid var(--primary-color); /* Linked to Cyan */
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            margin-top: auto;
+            position: relative; 
+            overflow: hidden; 
+            height: 550px; 
+            flex-shrink: 0; 
+            box-shadow: 0 -15px 50px rgba(0,0,0,0.8);
+        }
+
+        .circle-container { 
+            position: relative; 
+            width: 480px; 
+            height: 480px; 
+            display: flex; 
+            justify-content: center; 
+            align-items: center;
+        }
+
+        .rotating-svg { 
+            position: absolute; 
+            top: 0; 
+            left: 0; 
+            width: 100%; 
+            height: 100%; 
+            animation: rotateText 22s linear infinite; 
+            z-index: 2; 
+        }
+
+        @keyframes rotateText { 
+            0% { transform: rotate(0deg); } 
+            100% { transform: rotate(360deg); } 
+        }
+
+        .text-path-style { 
+            font-size: 20px; 
+            fill: #ffffff; 
+            font-family: 'Arial Black', Impact, sans-serif; 
+            letter-spacing: 6px; 
+            filter: drop-shadow(2px 2px 3px rgba(0,0,0,0.9)); 
+        }
+
+        .name-highlight { 
+            font-size: 28px; 
+            font-weight: 900; 
+            fill: var(--primary-color); /* Linked to Cyan */
+            letter-spacing: 4px; 
+            text-transform: uppercase; 
+        }
+
+        .center-prayer {
+            position: relative; 
+            width: 340px; 
+            text-align: center; 
+            font-size: 2.2rem; 
+            font-weight: 900; 
+            color: var(--primary-color); /* Linked to Cyan */
+            line-height: 1.8; 
+            z-index: 10;
+            display: flex; 
+            flex-direction: column; 
+            justify-content: center; 
+            align-items: center;
+            /* Blue/Cyan Text Shadow */
+            text-shadow: 0 1px 0 #0055ff, 0 2px 0 #0044cc, 0 3px 0 #003399, 0 4px 0 #002266, 0 5px 0 #001133, 0 10px 20px rgba(0,0,0,0.9), 0 0 40px var(--primary-glow);
+        }
+
+        .center-prayer::before { 
+            content: "🦅"; 
+            font-size: 2.2rem; 
+            margin-bottom: 15px; 
+            opacity: 0.95; 
+            filter: drop-shadow(0 0 15px var(--primary-glow)); 
+        }
+
+        .center-prayer::after { 
+            content: "🦅"; 
+            font-size: 2.2rem; 
+            margin-top: 15px; 
+            opacity: 0.95; 
+            filter: drop-shadow(0 0 15px var(--primary-glow)); 
+            transform: scaleX(-1); 
+        }
+
+        /* Print Formatting - High Contrast Black & White */
+        @media print {
+            body { background: #fff; color: #000; font-size: 14px; }
+            header, .top-bar, .controls, .footer-wrapper, .btn-action, .modal { display: none !important; }
+            .grid-container { display: block; }
+            .card { border: 2px solid #000; background: #fff; color: #000; box-shadow: none; margin-bottom: 30px; page-break-inside: avoid; }
+            .card-title, .card-section p, .card-section h4 { color: #000 !important; }
+            .card-section { border-right: 5px solid #000 !important; background: #f9f9f9; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- الشريط العلوي للإحصائيات ووضع العرض -->
+    <div class="top-bar">
+        <div class="stat-item"><i class="fas fa-gavel"></i> إجمالي القضايا: <span id="totalCasesStat">0</span></div>
+        <button class="btn-fullscreen" onclick="toggleFullScreen()"><i class="fas fa-expand"></i> وضع العرض التقديمي للسبورة</button>
+        <div class="stat-item"><i class="fas fa-clock"></i> <span id="clock"></span></div>
+    </div>
+
+    <!-- الهيدر السيادي -->
+    <header>
+        <div class="hero-content">
+            <i class="fas fa-balance-scale hero-icon"></i>
+            <h1>المنصة السيادية للأحكام والضوابط</h1>
+            <p class="subtitle">الموسوعة الرسمية الشاملة للقضايا، الثغرات، والأحكام في الشهر العقاري المصري</p>
+            <div class="supervision-badge">
+                <i class="fas fa-crown"></i> تحت إشراف | <span>محمد صبحى عطيه عيسى</span><br> (مدير عام الشهر العقارى)
+            </div>
+        </div>
+    </header>
+
+    <!-- أدوات التحكم والبحث والإضافة (متضمنة ميزة البحث الصوتي) -->
+    <div class="controls">
+        <div class="control-element search-wrapper">
+            <input type="text" id="searchInput" placeholder="البحث برقم القضية، أو الكلمات المفتاحية...">
+            <button class="btn-voice-search" onclick="startVoiceSearch()" title="بحث بالصوت"><i class="fas fa-microphone"></i></button>
+        </div>
+        <select id="filterInput" class="control-element filter-box">
+            <option value="الكل">⚖️ عرض كافة التصنيفات</option>
+            <option value="التوكيلات">التوكيلات والوكالة</option>
+            <option value="صحة ونفاذ">دعاوى الصحة والنفاذ</option>
+            <option value="التركات">تسجيل وإشهار التركات</option>
+            <option value="الرهن العقاري">الرهن والشطب</option>
+            <option value="المساحة">المنازعات المساحية</option>
+            <option value="أخرى">تصنيفات أخرى</option>
+        </select>
+        <button id="addBtn" class="control-element btn-add"><i class="fas fa-plus-circle"></i> إضافة قضية جديدة</button>
+    </div>
+
+    <!-- النافذة المنبثقة (Modal) -->
+    <div id="caseModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" id="closeModal">&times;</span>
+            <h2 id="modalTitle" style="color: var(--primary-color); margin-bottom: 20px; font-size: 2.5rem;">إضافة قضية جديدة</h2>
+            <form id="caseForm">
+                <input type="hidden" id="caseId">
+                <div class="form-group">
+                    <input type="text" id="cTitle" required placeholder="عنوان القضية (مثال: إلغاء التوكيل بالبيع للنفس)">
+                </div>
+                <div class="form-group">
+                    <select id="cCategory" required>
+                        <option value="التوكيلات">التوكيلات والوكالة</option>
+                        <option value="صحة ونفاذ">دعاوى الصحة والنفاذ</option>
+                        <option value="التركات">تسجيل وإشهار التركات</option>
+                        <option value="الرهن العقاري">الرهن والشطب</option>
+                        <option value="المساحة">المنازعات المساحية</option>
+                        <option value="أخرى">أخرى</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <textarea id="cProblem" required placeholder="الوقائع والمخالفة المرتكبة..."></textarea>
+                </div>
+                <div class="form-group">
+                    <textarea id="cJudgment" required placeholder="الحكم الصادر أو القاعدة القانونية..."></textarea>
+                </div>
+                <div class="form-group">
+                    <textarea id="cLoophole" required placeholder="الثغرة القانونية أو وجه التلاعب..."></textarea>
+                </div>
+                <button type="submit" class="btn-save"><i class="fas fa-save"></i> حفظ وتوثيق القضية</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- شبكة البطاقات -->
+    <div class="grid-container" id="cardsContainer"></div>
+
+    <div class="content-placeholder"></div>
+
+    <!-- 3D FOOTER EXACTLY AS PROVIDED -->
+    <div class="footer-wrapper">
+        <div class="circle-container">
+            <svg viewBox="0 0 500 500" class="rotating-svg">
+                <defs><path id="textCirclePath" d="M 250, 440 A 190,190 0 1,1 250,60 A 190,190 0 1,1 250,440" /></defs>
+                <circle cx="250" cy="250" r="215" fill="none" stroke="rgba(0, 210, 255, 0.3)" stroke-width="4" />
+                <circle cx="250" cy="250" r="165" fill="none" stroke="rgba(0, 210, 255, 0.3)" stroke-width="4" />
+                <text><textPath href="#textCirclePath" startOffset="50%" text-anchor="middle" class="text-path-style">
+                    ALL RIGHTS RESERVED ®© DESIGNED & DEVELOPED BY <tspan class="name-highlight">MAHMOUD MOHAMED</tspan>
+                </textPath></text>
+            </svg>
+            <div class="center-prayer">
+                <span>ولا تنسونا من خالص دعائكم بظهر الغيب</span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // الساعة الحية
+        setInterval(() => {
+            document.getElementById('clock').innerText = new Date().toLocaleTimeString('ar-EG', { hour12: true });
+        }, 1000);
+
+        // وضع ملء الشاشة للسبورة الذكية (Fullscreen API)
+        function toggleFullScreen() {
+            if (!document.fullscreenElement) {
+                document.documentElement.requestFullscreen().catch(err => {
+                    alert(`خطأ في تشغيل وضع ملء الشاشة: ${err.message}`);
+                });
+            } else {
+                if (document.exitFullscreen) {
+                    document.exitFullscreen();
+                }
+            }
+        }
+
+        // القارئ الصوتي الذكي (Voice Reader)
+        let isSpeaking = false;
+        function speakText(text, btnElement) {
+            if ('speechSynthesis' in window) {
+                if (isSpeaking) {
+                    window.speechSynthesis.cancel();
+                    isSpeaking = false;
+                    btnElement.innerHTML = '<i class="fas fa-volume-up"></i> استماع للقضية';
+                    return;
+                }
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.lang = 'ar-SA'; // لغة عربية
+                utterance.rate = 0.9; // سرعة قراءة مناسبة
+                
+                utterance.onend = () => {
+                    isSpeaking = false;
+                    btnElement.innerHTML = '<i class="fas fa-volume-up"></i> استماع للقضية';
+                };
+                
+                window.speechSynthesis.speak(utterance);
+                isSpeaking = true;
+                btnElement.innerHTML = '<i class="fas fa-stop"></i> إيقاف الصوت';
+            } else {
+                alert("عذراً، متصفحك لا يدعم خاصية القراءة الصوتية.");
+            }
+        }
+
+        // البحث الصوتي (Voice Search)
+        function startVoiceSearch() {
+            if ('webkitSpeechRecognition' in window) {
+                const recognition = new webkitSpeechRecognition();
+                recognition.lang = 'ar-EG';
+                recognition.onstart = function() {
+                    document.getElementById('searchInput').placeholder = "تحدث الآن، جاري الاستماع...";
+                };
+                recognition.onresult = function(event) {
+                    const transcript = event.results[0][0].transcript;
+                    document.getElementById('searchInput').value = transcript;
+                    filterData(); // تشغيل الفلترة بعد التقاط الصوت
+                    document.getElementById('searchInput').placeholder = "البحث برقم القضية، أو الكلمات المفتاحية...";
+                };
+                recognition.onerror = function(event) {
+                    document.getElementById('searchInput').placeholder = "لم يتم التقاط الصوت، حاول مجدداً...";
+                };
+                recognition.start();
+            } else {
+                alert("عذراً، متصفحك لا يدعم البحث بالصوت.");
+            }
+        }
+
+        // ==========================================
+        // Local Storage CRUD System
+        // ==========================================
+        let appCases = JSON.parse(localStorage.getItem('realEstateSovereignData'));
+
+        if (!appCases || appCases.length === 0) {
+            appCases = [];
+            const lawBases = [
+                { c: "التوكيلات", t: "إلغاء التوكيل بالبيع للنفس أو للغير", p: "قيام الموكل بطلب إلغاء توكيل يتضمن شرط (لا يلغى إلا بحضور الطرفين).", j: "تطبيقا للمادة 715 مدني، لا يجوز الإلغاء المنفرد متى تعلقت به حق للغير.", l: "إخفاء الموكل لوفاة الوكيل لمحاولة الإلغاء." },
+                { c: "صحة ونفاذ", t: "البيع الصادر في مرض الموت", p: "رفع دعوى صحة ونفاذ بموجب عقد حرره المورث في فترة مرضه الأخير.", j: "إعمالاً للمادة 916 مدني، يعتبر التصرف تبرعاً مضافاً لما بعد الموت.", l: "التحايل بإثبات تاريخ العقد قبل اشتداد المرض." },
+                { c: "التركات", t: "تخارج وارث قبل التسجيل", p: "تقديم طلب تسجيل إرث مع إغفال نصيب أحد الورثة استناداً لتخارج عرفي.", j: "توجب التعليمات إشهار حق الإرث كاملاً لجميع الورثة أولاً.", l: "استغلال طول إجراءات الشهر لإجراء تصرفات للغير." },
+                { c: "الرهن العقاري", t: "انقضاء الرهن بالتقادم", p: "طلب شطب رهن تأميني لمرور 15 عاماً دون تجديد القيد.", j: "يسقط حق الدائن في التمسك بالرهن بمضي المدة الطويلة.", l: "قيام الدائن بإجراء قاطع للتقادم لا يعلم به المدين." },
+                { c: "المساحة", t: "العجز والزيادة في مساحة العقار", p: "اختلاف المساحة بالعقد المشهر عن المساحة الفعلية في كشف التحديد.", j: "العبرة بالحدود والمعالم الثابتة على الطبيعة وفقاً للقانون المدني.", l: "تعمد البائع عدم تحديد الحدود بدقة للاستفادة من الزيادة." }
+            ];
+            
+            let idCounter = 1;
+            for (let i = 0; i < 20; i++) { // يولد 100 قضية برقم تسلسلي
+                lawBases.forEach(base => {
+                    appCases.push({
+                        id: idCounter,
+                        category: base.c,
+                        title: base.t + (i > 0 ? ` - حالة رقم ${idCounter}` : ''),
+                        problem: base.p,
+                        judgment: base.j,
+                        loophole: base.l
+                    });
+                    idCounter++;
+                });
+            }
+            saveToStorage();
+        }
+
+        function saveToStorage() {
+            localStorage.setItem('realEstateSovereignData', JSON.stringify(appCases));
+            document.getElementById('totalCasesStat').innerText = appCases.length;
+        }
+
+        const container = document.getElementById('cardsContainer');
+        const searchInput = document.getElementById('searchInput');
+        const filterInput = document.getElementById('filterInput');
+
+        function renderCards(data) {
+            container.innerHTML = '';
+            document.getElementById('totalCasesStat').innerText = appCases.length;
+            
+            if(data.length === 0) {
+                container.innerHTML = '<div style="grid-column:1/-1; text-align:center; padding:100px; font-size:3rem;">لا توجد قضايا مطابقة للبحث...</div>';
+                return;
+            }
+
+            data.slice().reverse().forEach(item => {
+                const card = document.createElement('div');
+                card.className = 'card';
+                // تجميع النص للقراءة الصوتية
+                const textToRead = `القضية رقم ${item.id}. ${item.title}. الوقائع والمخالفة: ${item.problem}. الحكم والقاعدة القانونية: ${item.judgment}. الثغرة والتلاعب: ${item.loophole}.`;
+                
+                card.innerHTML = `
+                    <div class="card-header">
+                        <div class="card-category"><i class="fas fa-bookmark"></i> ${item.category}</div>
+                        <div class="card-number">${item.id}</div>
+                    </div>
+                    <h3 class="card-title">${item.title}</h3>
+                    
+                    <div class="card-section problem">
+                        <h4><i class="fas fa-exclamation-triangle"></i> الوقائع والمخالفة</h4>
+                        <p>${item.problem}</p>
+                    </div>
+                    
+                    <div class="card-section judgment">
+                        <h4><i class="fas fa-gavel"></i> الحكم / القاعدة القانونية</h4>
+                        <p>${item.judgment}</p>
+                    </div>
+                    
+                    <div class="card-section loophole">
+                        <h4><i class="fas fa-user-secret"></i> الثغرة والتلاعب</h4>
+                        <p>${item.loophole}</p>
+                    </div>
+
+                    <div class="card-actions">
+                        <button class="btn-action btn-voice" onclick="speakText('${textToRead}', this)">
+                            <i class="fas fa-volume-up"></i> استماع للقضية
+                        </button>
+                        <button class="btn-action btn-edit" onclick="editCase(${item.id})">
+                            <i class="fas fa-edit"></i> تعديل
+                        </button>
+                        <button class="btn-action btn-print" onclick="window.print()">
+                            <i class="fas fa-print"></i> طباعة
+                        </button>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function filterData() {
+            const term = searchInput.value.toLowerCase();
+            const category = filterInput.value;
+            const filtered = appCases.filter(item => {
+                const matchTerm = item.title.toLowerCase().includes(term) || item.problem.toLowerCase().includes(term) || item.id.toString() === term;
+                const matchCat = category === 'الكل' || item.category === category;
+                return matchTerm && matchCat;
+            });
+            renderCards(filtered);
+        }
+
+        searchInput.addEventListener('input', filterData);
+        filterInput.addEventListener('change', filterData);
+
+        // إدارة النوافذ المنبثقة (Modal)
+        const modal = document.getElementById('caseModal');
+        const form = document.getElementById('caseForm');
+        
+        document.getElementById('addBtn').onclick = () => {
+            form.reset();
+            document.getElementById('caseId').value = '';
+            document.getElementById('modalTitle').innerText = 'إضافة قضية جديدة';
+            modal.style.display = 'flex';
+        };
+
+        document.getElementById('closeModal').onclick = () => modal.style.display = 'none';
+        window.onclick = (e) => { if (e.target == modal) modal.style.display = 'none'; };
+
+        form.onsubmit = (e) => {
+            e.preventDefault();
+            const idVal = document.getElementById('caseId').value;
+            const caseData = {
+                category: document.getElementById('cCategory').value,
+                title: document.getElementById('cTitle').value,
+                problem: document.getElementById('cProblem').value,
+                judgment: document.getElementById('cJudgment').value,
+                loophole: document.getElementById('cLoophole').value
+            };
+
+            if (idVal) {
+                const index = appCases.findIndex(c => c.id == idVal);
+                if(index !== -1) { caseData.id = parseInt(idVal); appCases[index] = caseData; }
+            } else {
+                const maxId = appCases.length > 0 ? Math.max(...appCases.map(c => c.id)) : 0;
+                caseData.id = maxId + 1;
+                appCases.push(caseData);
+            }
+
+            saveToStorage(); filterData(); modal.style.display = 'none';
+        };
+
+        window.editCase = function(id) {
+            const item = appCases.find(c => c.id === id);
+            if(item) {
+                document.getElementById('caseId').value = item.id;
+                document.getElementById('cTitle').value = item.title;
+                document.getElementById('cCategory').value = item.category;
+                document.getElementById('cProblem').value = item.problem;
+                document.getElementById('cJudgment').value = item.judgment;
+                document.getElementById('cLoophole').value = item.loophole;
+                document.getElementById('modalTitle').innerText = `تعديل القضية رقم (${item.id})`;
+                modal.style.display = 'flex';
+            }
+        };
+
+        // التشغيل الأولي
+        renderCards(appCases);
+    </script>
+</body>
+</html>
+
